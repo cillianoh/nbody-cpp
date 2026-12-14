@@ -9,11 +9,13 @@ explicit Euler, symplectic Euler and velocity Verlet.
 **Energy Conservation:** Euler steadily gains energy over time, while both
 symplectic methods keep the error bounded. Verlet is about 4 orders of magnitude 
 better than Euler and 2-3 better than symplectic Euler.
+
 ![Energy](plots/energy.png)
 
 **Convergence:** The maximum energy error scales as dt^p: slope of 1 for symplectic
 Euler and 2 for Verlet, as expected. Euler's error is too large here to be in the
 asymptotic regime so its slope comes out at 0.73.
+
 ![Convergence](plots/convergence.png)
 
 **Figure-eight:** Three equal masses on one stable orbit (Chenciner & Montgomery,
@@ -22,8 +24,8 @@ asymptotic regime so its slope comes out at 0.73.
 ## Build and run
 Requires g++ and icmake.
 ```
-    icmbuild program
-    ./tmp/bin/binary initial/figure8.csv v 0.001 6326 1 0
+icmbuild program
+./tmp/bin/binary initial/figure8.csv v 0.001 6326 1 0
 ```
 Arguments: `file.csv  e|s|v  [dt] [steps] [G] [eps]`. Output: `t E dE/E0` on stdout,
 positions in `positions.txt`. Plots: `plot.ipynb`.
