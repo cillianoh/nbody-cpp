@@ -1,0 +1,32 @@
+#include <iostream>
+#include <fstream>
+#include <string>
+#include "./vector/vector.hh"
+#include "./body/body.hh"
+#include "./system/system.hh"
+#include "./euler/euler.hh"
+#include "./symplectic/symplectic.hh"
+#include "./verlet/verlet.hh"
+
+namespace Icmake
+{
+    extern char version[];
+    extern char years[];
+    extern char author[];
+};
+
+using namespace std;
+
+bool checkArgs(int argc, char **argv);                      // checkargs.cc
+
+void setup(System &system, int argc, char **argv);          // setup.cc
+                                                            // simulate.cc
+void simulate(System &system, char method, double dt, size_t steps);
+                                                            // report.cc
+void report(System const &system, double time, double baseEnergy);
+                                                            // writepositions.cc
+void writePositions(System const &system, double time, ostream &out);
+                                                            // advance.cc
+void advance(System &system, char method, double dt,
+             Euler const &euler, Symplectic const &symplectic, Verlet &verlet);
+

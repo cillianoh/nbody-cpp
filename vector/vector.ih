@@ -1,0 +1,6 @@
+#include "vector.hh"
+#include <cmath>
+#include <iostream>
+
+using namespace std;
+

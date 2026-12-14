@@ -1,0 +1,5 @@
+#include "euler.hh"
+
+
+using namespace std;
+
